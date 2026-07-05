@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  postgres_transporte:
+    image: postgres:15-alpine
+    container_name: postgres_usuarios
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: superpassword2026
+      POSTGRES_DB: gestion_tickets
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgres_data:
